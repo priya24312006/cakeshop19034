@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+body {
+    background: linear-gradient(to right, #fff0f5, #f3e5ff);
+    font-family: 'Poppins', sans-serif;
+}
+
+.cart-container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+.cart-title {
+    text-align: center;
+    font-size: 30px;
+    color: #a64bf4;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.item-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.item-price {
+    color: green;
+    font-weight: bold;
+}
+
+.btn-group a button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+}
+
+.add-btn { background: green; }
+.remove-btn { background: red; }
+
+.summary {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.pay-btn {
+    background: #a64bf4;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+</style>
+
+<div class="cart-container">
+
+    <h2 class="cart-title">🛒 Your Cart</h2>
+
+    {% if cart|length == 0 %}
+        <p style="text-align:center;">Your cart is empty 😢</p>
+        <div style="text-align:center;">
+            <a href="/"><button class="pay-btn">Go Shopping</button></a>
+        </div>
+
+    {% else %}
+
+        {% for item in cart %}
+        <div class="cart-item">
+
+            <div>
+                <div class="item-name">{{ item.name }}</div>
+                <div>₹{{ item.price }}</div>
+            </div>
+
+            <div class="btn-group">
+                <!-- ADD SAME ITEM -->
+                <a href="/add_to_cart/{{ item.id }}">
+                    <button class="add-btn">➕</button>
+                </a>
+
+                <!-- REMOVE SINGLE ITEM -->
+                <a href="/remove_from_cart/{{ loop.index0 }}">
+                    <button class="remove-btn">➖</button>
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+        <div class="summary">
+            <h3>Total: ₹{{ total }}</h3>
+
+            <a href="/payment">
+                <button class="pay-btn">💳 Proceed to Payment</button>
+            </a>
+
+            <br><br>
+
+            <a href="/clear_cart">
+                <button style="background:red;color:white;padding:10px;border:none;border-radius:8px;">
+                    🗑 Clear Cart
+                </button>
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

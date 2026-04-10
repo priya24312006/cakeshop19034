@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 style="text-align:center;margin-top:20px;">❤️ My Wishlist</h2>
+
+{% if wishlist|length == 0 %}
+    <p style="text-align:center;color:gray;">Wishlist is empty 💔</p>
+    <div style="text-align:center;">
+        <a href="/"><button style="padding:10px 20px;">Go Shopping</button></a>
+    </div>
+
+{% else %}
+
+<div style="max-width:700px;margin:auto;margin-top:20px;">
+
+    {% for item in wishlist %}
+    <div style="display:flex;justify-content:space-between;
+        align-items:center;background:#fff;padding:15px;
+        margin:10px;border-radius:10px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.1);">
+
+        <div>
+            <b>{{ item.name }}</b><br>
+            ₹{{ item.price }}
+        </div>
+
+        <div style="display:flex;gap:10px;">
+
+            <!-- ADD TO CART -->
+            <a href="/add_to_cart/{{ item.id }}">
+                <button style="background:green;color:white;padding:6px 10px;border:none;border-radius:6px;">
+                    🛒 Cart
+                </button>
+            </a>
+
+            <!-- REMOVE -->
+            <a href="/remove_from_wishlist/{{ item.id }}">
+                <button style="background:red;color:white;padding:6px 10px;border:none;border-radius:6px;">
+                    ❌ Remove
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

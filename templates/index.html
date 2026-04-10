@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to My Cake Shop 🎂</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #fff0f5, #f3e5ff);
+            margin: 0;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-box img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo-box h2 {
+            color: #9b59b6;
+        }
+
+        .nav a {
+            margin: 0 8px;
+            text-decoration: none;
+            background: linear-gradient(to right, #ff4d6d, #a64bf4);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            color: #a64bf4;
+            font-size: 34px;
+        }
+
+        .hero p {
+            color: gray;
+        }
+
+        /* CAKE GRID */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            width: 250px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .rating {
+            color: gold;
+            margin: 5px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            background: linear-gradient(to right, #ff4d6d, #a64bf4);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* WISHLIST BUTTON */
+        .wishlist-btn {
+            background: pink;
+            color: white;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        /* REVIEWS */
+        .reviews {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .review-box {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            width: 320px;
+            margin: 20px auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .review-box input,
+        .review-box textarea,
+        .review-box select {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .review-card {
+            background: white;
+            margin: 10px auto;
+            padding: 10px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(to right, #ff4d6d, #a64bf4);
+            color: white;
+            padding: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-box">
+        <img src="{{ url_for('static', filename='logo.jpg') }}"
+        onerror="this.src='/static/images/logo.jpg'">
+        <h2>Cake Shop</h2>
+    </div>
+
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/cart">🛒 Cart ({{ cart|length }})</a>
+        <a href="/admin">Admin</a>
+    </div>
+</header>
+
+<div class="hero">
+    <h1>🍰 Delicious Homemade Cakes</h1>
+    <p>Freshly baked with love ❤️ | Order now</p>
+</div>
+
+<div class="container">
+    {% for cake in cakes %}
+    <div class="card">
+
+        <img src="{{ url_for('static', filename='images/' + cake.image) }}">
+        <h3>{{ cake.name }}</h3>
+
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+
+        <p class="price">₹{{ cake.price }}</p>
+
+        <!-- ADD TO CART -->
+        <a href="/add_to_cart/{{ cake.id }}" class="btn">🛒 Add to Cart</a>
+
+        <!-- ❤️ WISHLIST BUTTON (ADDED) -->
+        <a href="/add_to_wishlist/{{ cake.id }}">
+            <button class="wishlist-btn">
+                ❤️ Wishlist
+            </button>
+        </a>
+
+        <!-- REVIEW FORM -->
+        <form action="/add_review/{{ cake.id }}" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="text" name="comment" placeholder="Write review" required>
+
+            <select name="rating">
+                <option value="5">⭐⭐⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+            </select>
+
+            <button class="btn">Submit</button>
+        </form>
+
+        <!-- SHOW REVIEWS -->
+        {% for r in reviews[cake.id] %}
+            <p style="font-size:13px;">⭐ {{ r.rating }} - {{ r.comment }}</p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+<!-- REVIEW TITLE -->
+<div class="reviews">
+    <h2>💬 Customer Reviews</h2>
+</div>
+
+<footer>
+    <p>© 2026 My Cake Shop | Made with ❤️</p>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/917710983611?text=I%20want%20to%20order%20cake"
+   class="whatsapp-float" target="_blank">
+   💬 Chat on WhatsApp
+</a>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="text-align:center;margin-top:60px;">
+
+    <h1>🎉 Order Successful!</h1>
+    <p>Your payment is completed</p>
+
+    <div style="background:#fff;padding:20px;
+    max-width:400px;margin:auto;border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);">
+
+        <h3>Order ID: #{{ order_id }}</h3>
+        <p>Status: Paid ✅</p>
+
+    </div>
+
+    <a href="/">
+        <button style="margin-top:20px;padding:10px 20px;
+        background:linear-gradient(to right,#ff4d6d,#a64bf4);
+        color:white;border:none;border-radius:8px;">
+            🍰 Back to Shop
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+.payment-box{
+    max-width:600px;
+    margin:40px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    font-family:Arial;
+}
+
+h2,h3,h4{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn:hover{
+    background:darkgreen;
+}
+</style>
+
+<div class="payment-box">
+
+    <h2>💳 Payment</h2>
+    <h3>Total: ₹{{ total }}</h3>
+
+    <!-- QR SECTION -->
+    <h4>Scan QR</h4>
+    <div style="text-align:center;">
+        <img src="{{ url_for('static', filename='images/qr.jpeg') }}" width="200">
+    </div>
+
+    <hr>
+
+    <!-- CARD SECTION -->
+    <h4>💳 Card Payment</h4>
+
+    <form action="/make_payment" method="POST" onsubmit="return validatePayment()">
+
+        <input id="card" placeholder="Card Number" required>
+        <input id="exp" placeholder="Expiry (MM/YY)" required>
+        <input id="cvv" placeholder="CVV" required>
+
+        <button class="btn" type="submit">
+            Pay Now
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+function validatePayment(){
+    let card = document.getElementById("card").value;
+    let exp = document.getElementById("exp").value;
+    let cvv = document.getElementById("cvv").value;
+
+    if(card === "" || exp === "" || cvv === ""){
+        alert("⚠️ Payment not done! Please fill all details");
+        return false;
+    }
+
+    // fake success trigger (your backend will handle real check)
+    return true;
+}
+</script>
+
+{% endblock %}

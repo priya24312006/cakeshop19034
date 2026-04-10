@@ -1,0 +1,23 @@
+<form action="/add_review/{{ cake_id }}" method="POST">
+
+    <input name="name" placeholder="Your Name" required><br><br>
+
+    <textarea name="comment" placeholder="Write review..." required></textarea><br><br>
+
+    <label>Rating:</label>
+
+    <select name="rating">
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="1">⭐</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit" style="background:green;color:white;padding:10px;width:100%;">
+        Submit Review
+    </button>
+
+</form>
